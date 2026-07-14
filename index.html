@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GitMinder - Nhắc nhở tiến độ GitHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        github: { dark: '#0d1117', border: '#30363d', primary: '#238636', hover: '#2ea043' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-github-dark text-gray-300 font-sans min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="border-b border-github-border px-6 py-4 flex justify-between items-center bg-[#161b22]">
+        <div class="flex items-center space-x-2 text-white text-xl font-bold">
+            <i class="fab fa-github"></i>
+            <span>GitMinder</span>
+        </div>
+        <div>
+            <button class="bg-github-border hover:bg-gray-600 text-white px-4 py-2 rounded-md text-sm font-semibold transition">
+                <i class="fab fa-github mr-2"></i> Đăng nhập bằng GitHub
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="text-center py-16 px-4">
+        <h1 class="text-4xl md:text-5xl font-extrabold text-white mb-4">
+            Đừng để Pull Request bị "ngâm" quá lâu
+        </h1>
+        <p class="text-lg text-gray-400 max-w-2xl mx-auto mb-8">
+            Tự động theo dõi tiến độ, nhắc nhở nhân viên commit code và review PR kịp thời. Giữ cho tiến độ dự án luôn trôi chảy.
+        </p>
+        <button class="bg-github-primary hover:bg-github-hover text-white px-6 py-3 rounded-md text-lg font-semibold transition shadow-lg shadow-green-900/20">
+            Kết nối Repository ngay
+        </button>
+    </header>
+
+    <!-- Dashboard Preview -->
+    <main class="flex-grow max-w-5xl mx-auto w-full px-4 pb-12">
+        <div class="bg-[#161b22] border border-github-border rounded-lg overflow-hidden shadow-2xl">
+            <div class="border-b border-github-border bg-gray-800/50 px-6 py-4 flex justify-between items-center">
+                <h2 class="text-lg font-semibold text-white">Bảng theo dõi nhân sự hôm nay</h2>
+                <span class="text-xs bg-red-900/50 text-red-400 px-2 py-1 rounded border border-red-800">3 cảnh báo chậm trễ</span>
+            </div>
+            
+            <div class="divide-y divide-github-border">
+                <!-- User 1 (Good) -->
+                <div class="p-6 flex items-center justify-between hover:bg-white/5 transition">
+                    <div class="flex items-center space-x-4">
+                        <img src="https://ui-avatars.com/api/?name=Dev+A&background=random" class="w-10 h-10 rounded-full" alt="Dev A">
+                        <div>
+                            <p class="text-white font-medium">Nguyễn Văn A (Frontend)</p>
+                            <p class="text-sm text-green-400">Đã commit 2 giờ trước</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm text-gray-400">0 PR đang chờ</p>
+                    </div>
+                </div>
+
+                <!-- User 2 (Needs Reminder) -->
+                <div class="p-6 flex items-center justify-between hover:bg-white/5 transition">
+                    <div class="flex items-center space-x-4">
+                        <img src="https://ui-avatars.com/api/?name=Dev+B&background=random" class="w-10 h-10 rounded-full" alt="Dev B">
+                        <div>
+                            <p class="text-white font-medium">Trần Thị B (Backend)</p>
+                            <p class="text-sm text-red-400">Chưa có hoạt động nào hôm nay</p>
+                        </div>
+                    </div>
+                    <div class="text-right flex items-center space-x-4">
+                        <p class="text-sm text-yellow-400">2 PR chưa review</p>
+                        <button class="border border-github-border hover:bg-github-border text-white px-3 py-1.5 rounded text-sm transition">
+                            <i class="fas fa-bell mr-1"></i> Remind
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-github-border py-8 text-center text-sm text-gray-500">
+        <p>© 2026 GitMinder. Tool hỗ trợ quản lý năng suất team dev.</p>
+    </footer>
+
+</body>
+</html>
